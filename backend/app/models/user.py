@@ -1,18 +1,15 @@
 from typing import Optional
 from datetime import datetime
 
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, EmailStr
 
 
 class User(BaseModel):
-    id: Optional[str] = Field(alias="_id", default=None)
+    id: Optional[str] = None
     email: EmailStr
     full_name: Optional[str] = None
     hashed_password: str
-    created_at: datetime = Field(default_factory=datetime.utcnow)
-
-    class Config:
-        allow_population_by_field_name = True
+    created_at: Optional[datetime] = None
 
 
 class UserProfile(BaseModel):

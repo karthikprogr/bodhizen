@@ -7,8 +7,10 @@ from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
     APP_NAME: str = "BODHIZEN AI"
-    MONGO_URI: str = "mongodb://localhost:27017"
-    MONGO_DB_NAME: str = "bodhizen_db"
+
+    # Supabase
+    SUPABASE_URL: str = ""
+    SUPABASE_KEY: str = ""  # service-role key (server-side only)
 
     JWT_SECRET_KEY: str = "CHANGE_ME_SECRET"
     JWT_ALGORITHM: str = "HS256"
