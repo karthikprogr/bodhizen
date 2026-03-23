@@ -1,11 +1,11 @@
 fastapi
 uvicorn[standard]
 pydantic
+pydantic-settings
 python-jose[cryptography]
 passlib[bcrypt]
-motor
+supabase
 python-multipart
-pymongo
 sentence-transformers
 faiss-cpu
 transformers

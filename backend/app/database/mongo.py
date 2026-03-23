@@ -1,18 +1,4 @@
-from motor.motor_asyncio import AsyncIOMotorClient
-from typing import Optional
-
-from app.core.config import settings
-
-_client: Optional[AsyncIOMotorClient] = None
-
-
-def get_client() -> AsyncIOMotorClient:
-    global _client
-    if _client is None:
-        _client = AsyncIOMotorClient(settings.MONGO_URI)
-    return _client
-
-
-def get_db():
-    client = get_client()
-    return client[settings.MONGO_DB_NAME]
+# This module is kept for backward-compatibility only.
+# The application now uses Supabase (PostgreSQL) instead of MongoDB.
+# Import from app.database.supabase_client instead.
+from app.database.supabase_client import get_supabase  # noqa: F401

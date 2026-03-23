@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends
 from pydantic import BaseModel
 
 from app.auth.auth import get_current_user_id
-from app.database.mongo import get_db
+from app.database.supabase_client import get_supabase
 from app.agents.quiz_agent import QuizAgent
 from app.agents.llm_client import LLMClient
 
@@ -41,13 +41,13 @@ async def generate_quiz(payload: QuizRequest, user_id: str = Depends(get_current
 async def submit_quiz_result(
     payload: QuizSubmitRequest,
     user_id: str = Depends(get_current_user_id),
-    db=Depends(get_db),
+    db=Depends(get_supabase),
 ):
-    await db["quiz_results"].insert_one(
+    db.table("quiz_results").insert(
         {
             "user_id": user_id,
             "score": payload.score,
             "weak_topics": payload.weak_topics,
         }
-    )
+    ).execute()
     return QuizSubmitResponse(ok=True)

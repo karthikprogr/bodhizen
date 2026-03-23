@@ -1,7 +1,7 @@
 from typing import List, Optional
 from datetime import datetime
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 
 class MCQOption(BaseModel):
@@ -16,14 +16,11 @@ class MCQQuestion(BaseModel):
 
 
 class Quiz(BaseModel):
-    id: Optional[str] = Field(alias="_id", default=None)
+    id: Optional[str] = None
     user_id: str
     topic: str
     questions: List[MCQQuestion]
-    created_at: datetime = Field(default_factory=datetime.utcnow)
-
-    class Config:
-        allow_population_by_field_name = True
+    created_at: Optional[datetime] = None
 
 
 class QuizSubmission(BaseModel):

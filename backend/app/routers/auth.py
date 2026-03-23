@@ -6,7 +6,7 @@ from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from app.auth.schemas import UserCreate, Token
 from app.core.config import settings
 from app.auth.jwt import create_access_token, decode_access_token
-from app.database.mongo import get_db
+from app.database.supabase_client import get_supabase
 from app.services.user_service import get_user_by_email, create_user, verify_password
 
 router = APIRouter()
@@ -22,7 +22,7 @@ async def get_current_user_id(token: str = Depends(oauth2_scheme)) -> str:
 
 
 @router.post("/signup", response_model=Token)
-async def signup(payload: UserCreate, db=Depends(get_db)):
+async def signup(payload: UserCreate, db=Depends(get_supabase)):
     existing = await get_user_by_email(db, payload.email)
     if existing:
         raise HTTPException(status_code=400, detail="Email already registered")
@@ -34,7 +34,7 @@ async def signup(payload: UserCreate, db=Depends(get_db)):
 
 
 @router.post("/login", response_model=Token)
-async def login(form_data: OAuth2PasswordRequestForm = Depends(), db=Depends(get_db)):
+async def login(form_data: OAuth2PasswordRequestForm = Depends(), db=Depends(get_supabase)):
     user = await get_user_by_email(db, form_data.username)
     if not user or not verify_password(form_data.password, user.hashed_password):
         raise HTTPException(status_code=400, detail="Incorrect email or password")
